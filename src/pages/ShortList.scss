@@ -1,0 +1,85 @@
+.ShortsList {
+  .shorts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .short-card {
+    cursor: pointer;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .model-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      width: 360px;
+      max-width: 90%;
+
+      button {
+        margin-bottom: 12px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      iframe {
+        border: none;
+        width: 100%;
+      }
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .page-item {
+    }
+
+    .page-link {
+      display: block;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      color: #333;
+      background: #fff;
+    }
+
+    .active .page-link {
+      font-weight: bold;
+      border-color: #333;
+    }
+}
+
+
+
+
+
+}
