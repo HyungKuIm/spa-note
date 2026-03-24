@@ -1,4 +1,5 @@
 import { useState } from "react";
+import './ShortsList.css';
 
 type ShortItem = {
     id: number;
@@ -34,7 +35,7 @@ export const ShortsList = () =>
     const [selectedShort, setSelectedShort] = useState<ShortItem | null>(null);
 
     return (
-        <div>
+        <div className="ShortsList">
             <div className="shorts-list">
                 {shortsData.map((item, idx) => (
                     <div
@@ -43,7 +44,10 @@ export const ShortsList = () =>
                         onClick={() => setSelectedShort(item)}
                     >
                         <img referrerPolicy="no-referrer" src={item.thumbnail} alt={item.title} />
-                        <p>{item.title}</p>
+                        <div style={{ padding: "10px" }}>
+                            <p style={{ margin: 0, fontWeight: 600 }}>{item.title}</p>
+                        </div>
+
                     </div>
                 ))}
             </div>
