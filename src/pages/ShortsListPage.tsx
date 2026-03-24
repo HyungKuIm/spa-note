@@ -2,7 +2,7 @@ import {Link} from "react-router-dom";
 import type {ShortItem} from "../types/short";
 import {useState} from "react";
 import ReactPaginate from "react-paginate";
-import './ShortsList.css';
+import './ShortList.scss';
 
 type ShortsListPageProps = {
     shortsData: ShortItem[];
