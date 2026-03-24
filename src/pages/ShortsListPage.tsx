@@ -1,6 +1,7 @@
 import {Link} from "react-router-dom";
 import type {ShortItem} from "../types/short";
 import {useState} from "react";
+import ReactPaginate from "react-paginate";
 import './ShortsList.css';
 
 type ShortsListPageProps = {
@@ -9,6 +10,16 @@ type ShortsListPageProps = {
 
 export const ShortsListPage = (props: ShortsListPageProps) => {
     const [selectedShort, setSelectedShort] = useState<ShortItem | null>(null);
+    const [currentPage, setCurrentPage] = useState(0);
+    const itemsPerPage = 6;
+
+    const offset = currentPage * itemsPerPage;
+    const currentItems = props.shortsData.slice(offset, offset + itemsPerPage);
+    const pageCount = Math.ceil(props.shortsData.length / itemsPerPage);
+
+    const handlePageClick = (event: { selected: number }) => {
+        setCurrentPage(event.selected);
+    }
 
     return (
         <div style={{ padding: "20px" }}>
@@ -22,7 +33,7 @@ export const ShortsListPage = (props: ShortsListPageProps) => {
 
             <div className="ShortsList">
                 <div className="shorts-list">
-                    {props.shortsData.map((item, idx) => (
+                    {currentItems.map((item, idx) => (
                         <div
                             key={item.id}
                             className="short-card"
@@ -36,6 +47,31 @@ export const ShortsListPage = (props: ShortsListPageProps) => {
                         </div>
                     ))}
                 </div>
+
+                {pageCount > 1 && (
+                    <div style={{ marginTop: "24px" }}>
+                        <ReactPaginate
+                            previousLabel={"이전"}
+                            nextLabel={"다음"}
+                            breakLabel={"..."}
+                            pageCount={pageCount}
+                            marginPagesDisplayed={1}
+                            pageRangeDisplayed={3}
+                            onPageChange={handlePageClick}
+                            containerClassName={"pagination"}
+                            activeClassName={"active"}
+                            previousClassName={"page-item"}
+                            nextClassName={"page-item"}
+                            pageClassName={"page-item"}
+                            breakClassName={"page-item"}
+                            pageLinkClassName={"page-link"}
+                            previousLinkClassName={"page-link"}
+                            nextLinkClassName={"page-link"}
+                            breakLinkClassName={"page-link"}
+                        />
+                    </div>
+                )}
+
 
                 {selectedShort && (
                     <div className="modal-overlay" onClick={() => setSelectedShort(null)}>
