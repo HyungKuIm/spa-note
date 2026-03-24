@@ -1,0 +1,49 @@
+.ShortsList .shorts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.ShortsList .short-card {
+    cursor: pointer;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.ShortsList .short-card img {
+    width: 100%;
+    display: block;
+}
+
+.ShortsList .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.ShortsList .model-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 16px;
+    width: 360px;
+    max-width: 90%;
+}
+
+.ShortsList .model-content button {
+    margin-bottom: 12px;
+}
+
+.ShortsList .model-content h2 {
+    font-size: 18px;
+}
+
+.ShortsList .model-content iframe {
+    border: none;
+    width: 100%;
+}
